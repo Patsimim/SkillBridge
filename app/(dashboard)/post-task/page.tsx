@@ -35,7 +35,7 @@ const TaskPreview: React.FC<{ data: TaskFormData }> = ({ data }) => (
       <div>
         <h3 className={styles.previewTitle}>Task Preview</h3>
         <p className={styles.previewSubtitle}>
-          Here&apos;s how your task will appear to helpers.
+          Here's how your task will appear to helpers.
         </p>
       </div>
       <div className={styles.previewIllustration}>
@@ -62,73 +62,10 @@ const TaskPreview: React.FC<{ data: TaskFormData }> = ({ data }) => (
     </div>
 
     <div className={styles.previewBody}>
+      <PreviewRow label='Title' value={data.title || "—"} />
+      <PreviewRow label='Category' value={data.category || "—"} />
+      <PreviewRow label='Budget' value={data.budgetRange || "—"} />
       <PreviewRow
-        icon={
-          <svg
-            width='16'
-            height='16'
-            viewBox='0 0 24 24'
-            fill='none'
-            stroke='currentColor'
-            strokeWidth='2'
-          >
-            <path d='M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7' />
-            <path d='M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z' />
-          </svg>
-        }
-        label='Title'
-        value={data.title || "—"}
-      />
-      <PreviewRow
-        icon={
-          <svg
-            width='16'
-            height='16'
-            viewBox='0 0 24 24'
-            fill='none'
-            stroke='currentColor'
-            strokeWidth='2'
-          >
-            <path d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20' />
-            <path d='M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z' />
-          </svg>
-        }
-        label='Category'
-        value={data.category || "—"}
-      />
-      <PreviewRow
-        icon={
-          <svg
-            width='16'
-            height='16'
-            viewBox='0 0 24 24'
-            fill='none'
-            stroke='currentColor'
-            strokeWidth='2'
-          >
-            <line x1='12' y1='1' x2='12' y2='23' />
-            <path d='M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6' />
-          </svg>
-        }
-        label='Budget'
-        value={data.budgetRange || "—"}
-      />
-      <PreviewRow
-        icon={
-          <svg
-            width='16'
-            height='16'
-            viewBox='0 0 24 24'
-            fill='none'
-            stroke='currentColor'
-            strokeWidth='2'
-          >
-            <rect x='3' y='4' width='18' height='18' rx='2' ry='2' />
-            <line x1='16' y1='2' x2='16' y2='6' />
-            <line x1='8' y1='2' x2='8' y2='6' />
-            <line x1='3' y1='10' x2='21' y2='10' />
-          </svg>
-        }
         label='Schedule'
         value={
           data.scheduleDate && data.scheduleTime
@@ -137,39 +74,11 @@ const TaskPreview: React.FC<{ data: TaskFormData }> = ({ data }) => (
         }
       />
       <PreviewRow
-        icon={
-          <svg
-            width='16'
-            height='16'
-            viewBox='0 0 24 24'
-            fill='none'
-            stroke='currentColor'
-            strokeWidth='2'
-          >
-            <path d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z' />
-            <circle cx='12' cy='10' r='3' />
-          </svg>
-        }
         label='Location'
         value={data.location === "online" ? "Online" : "In-person"}
       />
       {data.description && (
-        <PreviewRow
-          icon={
-            <svg
-              width='16'
-              height='16'
-              viewBox='0 0 24 24'
-              fill='none'
-              stroke='currentColor'
-              strokeWidth='2'
-            >
-              <path d='M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48' />
-            </svg>
-          }
-          label='Description'
-          value={data.description}
-        />
+        <PreviewRow label='Description' value={data.description} />
       )}
     </div>
 
@@ -190,12 +99,10 @@ const TaskPreview: React.FC<{ data: TaskFormData }> = ({ data }) => (
 );
 
 const PreviewRow: React.FC<{
-  icon: React.ReactNode;
   label: string;
   value: string;
-}> = ({ icon, label, value }) => (
+}> = ({ label, value }) => (
   <div className={styles.previewRow}>
-    <span className={styles.previewRowIcon}>{icon}</span>
     <div>
       <p className={styles.previewRowLabel}>{label}</p>
       <p className={styles.previewRowValue}>{value}</p>
@@ -269,57 +176,6 @@ const PostTaskPage: React.FC = () => {
 
   return (
     <div className={styles.pageWrapper}>
-      {/* Top Nav */}
-      <nav className={styles.navbar}>
-        <div className={styles.navBrand}>
-          <span className={styles.navLogo}>S</span>
-          <span className={styles.navBrandName}>
-            <span className={styles.navBrandSkill}>Skill</span>
-            <span className={styles.navBrandBridge}>BridgePH</span>
-          </span>
-        </div>
-        <div className={styles.navLinks}>
-          <a href='#' className={styles.navLink}>
-            Browse Tasks
-          </a>
-          <a href='#' className={styles.navLink}>
-            My Requests
-          </a>
-          <a href='#' className={styles.navLinkBadge}>
-            Messages
-            <span className={styles.badge}>3</span>
-          </a>
-        </div>
-        <div className={styles.navRight}>
-          <button className={styles.navNotif} aria-label='Notifications'>
-            <svg
-              width='20'
-              height='20'
-              viewBox='0 0 24 24'
-              fill='none'
-              stroke='currentColor'
-              strokeWidth='2'
-            >
-              <path d='M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9' />
-              <path d='M13.73 21a2 2 0 0 1-3.46 0' />
-            </svg>
-            Notifications
-          </button>
-          <div className={styles.navAvatar}>R</div>
-          <span className={styles.navUsername}>Russel</span>
-          <svg
-            width='14'
-            height='14'
-            viewBox='0 0 24 24'
-            fill='none'
-            stroke='currentColor'
-            strokeWidth='2'
-          >
-            <polyline points='6 9 12 15 18 9' />
-          </svg>
-        </div>
-      </nav>
-
       {/* Page Content */}
       <main className={styles.main}>
         {/* Back link */}
@@ -348,19 +204,6 @@ const PostTaskPage: React.FC = () => {
           <div className={styles.formCard}>
             {/* Task Title */}
             <div className={styles.fieldGroup}>
-              <StepIcon color='#EFF6FF'>
-                <svg
-                  width='18'
-                  height='18'
-                  viewBox='0 0 24 24'
-                  fill='none'
-                  stroke='#3B82F6'
-                  strokeWidth='2'
-                >
-                  <path d='M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7' />
-                  <path d='M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z' />
-                </svg>
-              </StepIcon>
               <div className={styles.fieldContent}>
                 <label className={styles.label}>
                   Task Title <span className={styles.required}>*</span>
@@ -386,19 +229,6 @@ const PostTaskPage: React.FC = () => {
 
             {/* Category */}
             <div className={styles.fieldGroup}>
-              <StepIcon color='#F0FDF4'>
-                <svg
-                  width='18'
-                  height='18'
-                  viewBox='0 0 24 24'
-                  fill='none'
-                  stroke='#22C55E'
-                  strokeWidth='2'
-                >
-                  <path d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20' />
-                  <path d='M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z' />
-                </svg>
-              </StepIcon>
               <div className={styles.fieldContent}>
                 <label className={styles.label}>
                   Category <span className={styles.required}>*</span>
@@ -438,22 +268,6 @@ const PostTaskPage: React.FC = () => {
 
             {/* Task Description */}
             <div className={styles.fieldGroup}>
-              <StepIcon color='#FFFBEB'>
-                <svg
-                  width='18'
-                  height='18'
-                  viewBox='0 0 24 24'
-                  fill='none'
-                  stroke='#F59E0B'
-                  strokeWidth='2'
-                >
-                  <path d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z' />
-                  <polyline points='14 2 14 8 20 8' />
-                  <line x1='16' y1='13' x2='8' y2='13' />
-                  <line x1='16' y1='17' x2='8' y2='17' />
-                  <polyline points='10 9 9 9 8 9' />
-                </svg>
-              </StepIcon>
               <div className={styles.fieldContent}>
                 <label className={styles.label}>
                   Task Description <span className={styles.required}>*</span>
@@ -480,19 +294,6 @@ const PostTaskPage: React.FC = () => {
 
             {/* Budget + Schedule */}
             <div className={styles.fieldGroup}>
-              <StepIcon color='#FDF4FF'>
-                <svg
-                  width='18'
-                  height='18'
-                  viewBox='0 0 24 24'
-                  fill='none'
-                  stroke='#A855F7'
-                  strokeWidth='2'
-                >
-                  <line x1='12' y1='1' x2='12' y2='23' />
-                  <path d='M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6' />
-                </svg>
-              </StepIcon>
               <div className={styles.fieldContent}>
                 <div className={styles.twoCol}>
                   <div>
@@ -593,19 +394,6 @@ const PostTaskPage: React.FC = () => {
 
             {/* Location + Attachments */}
             <div className={styles.fieldGroup}>
-              <StepIcon color='#FFF1F2'>
-                <svg
-                  width='18'
-                  height='18'
-                  viewBox='0 0 24 24'
-                  fill='none'
-                  stroke='#F43F5E'
-                  strokeWidth='2'
-                >
-                  <path d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z' />
-                  <circle cx='12' cy='10' r='3' />
-                </svg>
-              </StepIcon>
               <div className={styles.fieldContent}>
                 <div className={styles.twoCol}>
                   <div>

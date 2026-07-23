@@ -1,16 +1,16 @@
-/* ─── Page ─── */
+/* Page */
 .page {
   min-height: 100vh;
   background: linear-gradient(to bottom, #f8fbff 0%, #fafafa 40%, #ffffff 100%);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
-/* ─── Main content area ─── */
+/* Main content area */
 .main {
   max-width: 1200px;
   margin: 0 auto;
   padding: clamp(24px, 3vw, 48px) clamp(12px, 3vw, 32px);
-  overflow-x: hidden;
+  overflow-x: clip;
   display: flex;
   flex-direction: column;
   gap: clamp(24px, 3vw, 36px);

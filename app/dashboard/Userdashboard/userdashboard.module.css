@@ -14,7 +14,7 @@
   align-items: start;
 }
 
-/* ---- Main Column ---- */
+/* Main Column */
 .main {
   display: flex;
   flex-direction: column;
@@ -22,7 +22,7 @@
   min-width: 0;
 }
 
-/* ---- Sidebar ---- */
+/* Sidebar */
 .sidebar {
   display: flex;
   flex-direction: column;
@@ -64,7 +64,7 @@
   opacity: 0.75;
 }
 
-/* For You — Horizontal scroll cards */
+/* For You Horizontal scroll cards */
 
 .forYouScroll {
   display: flex;
@@ -440,7 +440,7 @@
   color: #2563eb;
 }
 
-/*  SIDEBAR — Upcoming Schedule */
+/* SIDEBAR Upcoming Schedule */
 
 .sideCard {
   background: white;
@@ -525,7 +525,7 @@
   margin: 4px 0;
 }
 
-/* SIDEBAR — Recent Conversations */
+/* SIDEBAR Recent Conversations */
 
 .convList {
   display: flex;
@@ -608,7 +608,7 @@
   flex-shrink: 0;
 }
 
-/* SIDEBAR — Become a Helper CTA */
+/* SIDEBAR Become a Helper CTA */
 
 .ctaCard {
   background: #fffbeb;
@@ -662,7 +662,7 @@
   background: #ea580c;
 }
 
-/*SIDEBAR — Helper Earnings */
+/*SIDEBAR Helper Earnings */
 
 .earningsCard {
   background: white;
