@@ -83,6 +83,7 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0; /* fix: prevent grid track from expanding to fit content */
 }
 
 .cardTopRow {
@@ -186,6 +187,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
+  min-width: 0; /* fix: allow row to shrink instead of overflowing the panel */
 }
 
 .step {
@@ -193,6 +195,7 @@
   align-items: center;
   gap: 12px;
   flex: 1;
+  min-width: 0; /* fix: let step text truncate/wrap rather than push width */
 }
 
 .stepIcon {
@@ -231,6 +234,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0; /* fix: prevent this grid column from forcing paidSection wider */
 }
 
 .safetyTitle {
@@ -256,7 +260,7 @@
 
 .contentGrid {
   display: grid;
-  grid-template-columns: 65% 35%;
+  grid-template-columns: 1.857fr 1fr;
   gap: 20px;
   align-items: stretch;
 }
@@ -270,6 +274,12 @@
   height: 100%;
   display: flex;
   flex-direction: column;
+  min-width: 0; /* fix: this is the main cause of the horizontal overflow —
+                   grid items default to min-width:auto, which stops the
+                   35% column from ever shrinking below its content's
+                   natural width (the transactions rows). Setting it to 0
+                   lets the column actually respect the 35% track and lets
+                   .tasksTableWrap's overflow-x:auto do its job. */
 }
 
 .panelHeaderRow {
@@ -314,6 +324,7 @@
   margin-top: 8px;
   flex: 1;
   min-height: 220px;
+  min-width: 0; /* fix: let the chart's SVG/canvas shrink with its panel */
 }
 
 .chartFooter {
@@ -368,6 +379,7 @@
 .transactionList {
   display: flex;
   flex-direction: column;
+  min-width: 0; /* fix: allow list to shrink inside the narrow 35% panel */
 }
 
 .transactionRow {
@@ -376,6 +388,9 @@
   gap: 12px;
   padding: 14px 0;
   border-bottom: 1px solid var(--color-border-light);
+  min-width: 0; /* fix: row must be able to shrink; without this the fixed-
+                   width children below (icon + status + end) sum wider
+                   than the panel and force the whole page to overflow */
 }
 
 .transactionRow:last-child {
@@ -452,7 +467,13 @@
 /* ---------- Status badges (shared) ---------- */
 
 .transactionStatus {
-  width: 130px;
+  /* fix: this fixed 130px width, plus the 110px .transactionEnd, plus the
+     38px icon and gaps, adds up to ~300px of non-shrinkable content — more
+     than the ~400px available in the 35% column at smaller screen widths.
+     That's what was forcing the page to overflow horizontally. Swapped
+     to a min-width so it can shrink instead of staying rigid. */
+  width: auto;
+  min-width: 90px;
   flex-shrink: 0;
   display: flex;
   justify-content: flex-end;
@@ -496,11 +517,16 @@
   display: grid;
   grid-template-columns: 1fr 280px;
   gap: 20px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .tasksTableWrap {
   overflow-x: auto;
+  min-width: 0; /* fix: this wrapper's overflow-x:auto only works if its
+                   parent (.panel) is also allowed to shrink — otherwise
+                   the grid track itself grows to fit the table, and this
+                   scroll never kicks in. Paired with .panel's min-width:0
+                   above, this now correctly clips/scrolls the table. */
 }
 
 .tasksTable {
@@ -588,6 +614,7 @@
   flex-direction: column;
   gap: 6px;
   align-self: stretch;
+  min-width: 0; /* fix: keep this grid column honoring its 280px track */
 }
 
 .pendingIcon {

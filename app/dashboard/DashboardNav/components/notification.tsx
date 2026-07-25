@@ -106,7 +106,7 @@ export default function NotificationDropdown({ onClose }: Props) {
       {/* Footer */}
       <div className={styles.footer}>
         <Link
-          href='/notifications'
+          href='/alert-notifications'
           className={styles.viewAll}
           onClick={onClose}
         >

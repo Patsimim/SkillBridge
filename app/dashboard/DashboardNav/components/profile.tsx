@@ -10,6 +10,7 @@ import {
   HelpCircle,
   Sparkles,
   LogOut,
+  Bell,
 } from "lucide-react";
 import styles from "./profile.module.css";
 
@@ -25,7 +26,7 @@ interface ProfileDropdownProps {
 
 const menuItems = [
   { label: "My Profile", icon: User, path: "/profile" },
-  { label: "Notifications", icon: User, path: "/notifications" },
+  { label: "Notifications", icon: Bell, path: "/notifications" },
   { label: "My Earnings", icon: Wallet, path: "/earnings" },
   { label: "Saved Helpers", icon: Bookmark, path: "/saved" },
   { label: "Settings", icon: Settings, path: "/settings" },
