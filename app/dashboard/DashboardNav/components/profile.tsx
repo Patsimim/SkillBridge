@@ -28,7 +28,7 @@ const menuItems = [
   { label: "My Profile", icon: User, path: "/profile" },
   { label: "Notifications", icon: Bell, path: "/notifications" },
   { label: "My Earnings", icon: Wallet, path: "/earnings" },
-  { label: "Saved Helpers", icon: Bookmark, path: "/saved" },
+  { label: "Saved Helpers", icon: Bookmark, path: "/saved-helpers" },
   { label: "Settings", icon: Settings, path: "/settings" },
   { label: "Help Center", icon: HelpCircle, path: "/help" },
   { label: "Become a Helper", icon: Sparkles, path: "/become-helper" },

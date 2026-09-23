@@ -30,7 +30,7 @@ export default function ConversationDetails({
       <div className={styles.detailsPanel__header}>
         <span className={styles.detailsPanel__title}>Conversation Details</span>
         <button className={styles.detailsPanel__infoBtn} aria-label='Info'>
-          ⓘ
+          <i className='fi fi-rr-info'></i>
         </button>
       </div>
 

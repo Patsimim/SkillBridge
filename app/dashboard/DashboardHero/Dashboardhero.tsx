@@ -35,6 +35,7 @@ const ACTIONS = [
     sub: "2 active requests",
     primary: false,
     badge: null,
+    href: "/my-requests",
   },
   {
     icon: <Bookmark size={17} strokeWidth={1.8} />,
@@ -42,6 +43,7 @@ const ACTIONS = [
     sub: "5 saved helpers",
     primary: false,
     badge: null,
+    href: "/saved-helpers",
   },
 ];
 
